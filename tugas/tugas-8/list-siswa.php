@@ -3,18 +3,10 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/config.php';
 
-$siswa_list = [];
-$query = mysqli_query(
-    $db,
+$stmt = $db->query(
     'SELECT id, nama, alamat, jenis_kelamin, agama, sekolah_asal, created_at FROM calon_siswa ORDER BY id DESC'
 );
-
-if ($query) {
-    while ($row = mysqli_fetch_assoc($query)) {
-        $siswa_list[] = $row;
-    }
-    mysqli_free_result($query);
-}
+$siswa_list = $stmt->fetchAll();
 
 $total_siswa = count($siswa_list);
 ?>

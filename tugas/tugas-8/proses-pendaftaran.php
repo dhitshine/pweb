@@ -28,17 +28,13 @@ if (!$is_valid) {
     exit;
 }
 
-$sql = 'INSERT INTO calon_siswa (nama, alamat, jenis_kelamin, agama, sekolah_asal) VALUES (?, ?, ?, ?, ?)';
-$stmt = mysqli_prepare($db, $sql);
-
-if (!$stmt) {
-    header('Location: index.php?status=gagal');
-    exit;
+try {
+    $sql = 'INSERT INTO calon_siswa (nama, alamat, jenis_kelamin, agama, sekolah_asal) VALUES (?, ?, ?, ?, ?)';
+    $stmt = $db->prepare($sql);
+    $executed = $stmt->execute([$nama, $alamat, $jenis_kelamin, $agama, $sekolah_asal]);
+} catch (PDOException $e) {
+    $executed = false;
 }
-
-mysqli_stmt_bind_param($stmt, 'sssss', $nama, $alamat, $jenis_kelamin, $agama, $sekolah_asal);
-$executed = mysqli_stmt_execute($stmt);
-mysqli_stmt_close($stmt);
 
 if ($executed) {
     header('Location: index.php?status=sukses');

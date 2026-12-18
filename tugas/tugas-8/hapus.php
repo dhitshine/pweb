@@ -9,18 +9,15 @@ if ($id === false || $id === null || $id <= 0) {
     exit;
 }
 
-$sql = 'DELETE FROM calon_siswa WHERE id = ?';
-$stmt = mysqli_prepare($db, $sql);
-
-if (!$stmt) {
-    header('Location: index.php?status=gagal');
-    exit;
+try {
+    $sql = 'DELETE FROM calon_siswa WHERE id = ?';
+    $stmt = $db->prepare($sql);
+    $executed = $stmt->execute([$id]);
+    $affected = $stmt->rowCount();
+} catch (PDOException $e) {
+    $executed = false;
+    $affected = 0;
 }
-
-mysqli_stmt_bind_param($stmt, 'i', $id);
-$executed = mysqli_stmt_execute($stmt);
-$affected = mysqli_stmt_affected_rows($stmt);
-mysqli_stmt_close($stmt);
 
 if ($executed && $affected > 0) {
     header('Location: index.php?status=deleted');

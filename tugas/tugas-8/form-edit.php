@@ -10,18 +10,9 @@ if ($id === false || $id === null || $id <= 0) {
 }
 
 $sql = 'SELECT id, nama, alamat, jenis_kelamin, agama, sekolah_asal FROM calon_siswa WHERE id = ? LIMIT 1';
-$stmt = mysqli_prepare($db, $sql);
-
-if (!$stmt) {
-    header('Location: index.php?status=gagal');
-    exit;
-}
-
-mysqli_stmt_bind_param($stmt, 'i', $id);
-mysqli_stmt_execute($stmt);
-$result = mysqli_stmt_get_result($stmt);
-$siswa = $result ? mysqli_fetch_assoc($result) : null;
-mysqli_stmt_close($stmt);
+$stmt = $db->prepare($sql);
+$stmt->execute([$id]);
+$siswa = $stmt->fetch();
 
 if (!$siswa) {
     header('Location: index.php?status=gagal');

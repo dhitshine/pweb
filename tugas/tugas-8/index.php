@@ -4,13 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/config.php';
 
 // Hitung total pendaftar dari database
-$total_pendaftar = 0;
-$count_result = mysqli_query($db, 'SELECT COUNT(*) AS total FROM calon_siswa');
-if ($count_result) {
-    $row = mysqli_fetch_assoc($count_result);
-    $total_pendaftar = (int) ($row['total'] ?? 0);
-    mysqli_free_result($count_result);
-}
+$total_pendaftar = (int) $db->query('SELECT COUNT(*) FROM calon_siswa')->fetchColumn();
 
 // Pemetaan status notifikasi dari query string ?status=...
 $status = isset($_GET['status']) ? (string) $_GET['status'] : '';
