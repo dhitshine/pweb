@@ -9,19 +9,11 @@
 
 ---
 
-## 1. Tujuan Pembelajaran
-
-1. Memahami perbedaan fundamental antara sistem basis data relasional (**RDBMS — MySQL**) dan basis data non-relasional (**NoSQL — MongoDB**).
-2. Menganalisis studi kasus **PPDB Online SMK Cendekia Teknologi Surabaya** untuk menentukan arsitektur basis data yang paling tepat.
-3. Merancang spesifikasi produk (`SPESIFIKASI.md`), diagram entitas-relasi (ERD), skema SQL (`schema.sql`), serta modul koneksi PHP PDO (`config/database.php`).
-
----
-
-## 2. Analisis Perbandingan: RDBMS (MySQL) vs NoSQL (MongoDB)
+## 1. Analisis Perbandingan: RDBMS (MySQL) vs NoSQL (MongoDB)
 
 Pemilihan teknologi basis data di sisi backend berpengaruh langsung terhadap konsistensi data, kecepatan pengembangan, kemudahan pelaporan, dan biaya pemeliharaan jangka panjang.
 
-### 2.1 Tabel Perbandingan Teknis
+### 1.1 Tabel Perbandingan Teknis
 
 | Aspek | RDBMS — MySQL / MariaDB | NoSQL — MongoDB |
 | :--- | :--- | :--- |
@@ -36,7 +28,7 @@ Pemilihan teknologi basis data di sisi backend berpengaruh langsung terhadap kon
 
 ---
 
-### 2.2 Perbandingan Pemodelan Data Pendaftar PPDB (SQL vs MongoDB JSON)
+### 1.2 Perbandingan Pemodelan Data Pendaftar PPDB (SQL vs MongoDB JSON)
 
 Berikut adalah representasi data pendaftar yang sama (**Nadia Safira Putri**) pada kedua paradigma:
 
@@ -108,7 +100,7 @@ Perhatikan bahwa pada model dokumen MongoDB di atas, apabila pihak sekolah mengu
 
 ---
 
-### 2.3 Justifikasi Pemilihan MySQL untuk PPDB Online SMK Cendekia Teknologi
+### 1.3 Justifikasi Pemilihan MySQL untuk PPDB Online SMK Cendekia Teknologi
 
 Untuk studi kasus **PPDB Online SMK Cendekia Teknologi Surabaya**, **MySQL (RDBMS)** dipilih karena alasan berikut:
 
@@ -120,7 +112,7 @@ Untuk studi kasus **PPDB Online SMK Cendekia Teknologi Surabaya**, **MySQL (RDBM
 
 ---
 
-## 3. Entity Relationship Diagram (ERD)
+## 2. Entity Relationship Diagram (ERD)
 
 ```text
 +---------------------------+              +---------------------------+
@@ -153,7 +145,7 @@ Detail lengkap mengenai aktor, modul fungsional, kamus data, peta rute, dan stra
 
 ---
 
-## 4. Kredensial Seed Pengguna (`users`)
+## 3. Kredensial Seed Pengguna (`users`)
 
 Seluruh kata sandi pada [schema.sql](./schema.sql) telah di-hash menggunakan `password_hash(..., PASSWORD_BCRYPT)`:
 
@@ -166,7 +158,7 @@ Seluruh kata sandi pada [schema.sql](./schema.sql) telah di-hash menggunakan `pa
 
 ---
 
-## 5. Struktur Berkas
+## 4. Struktur Berkas
 
 ```text
 tugas-9/
@@ -179,7 +171,7 @@ tugas-9/
 
 ---
 
-## 6. Panduan Instalasi & Uji Koneksi
+## 5. Panduan Instalasi & Uji Koneksi
 
 1. **Impor Skema Database** melalui MySQL CLI atau phpMyAdmin:
    ```bash
