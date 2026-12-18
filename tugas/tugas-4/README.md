@@ -1,6 +1,6 @@
 # Student Management Dashboard
 
-Halaman statis untuk menampilkan formulir dan tabel data mahasiswa ITS. Dibuat dengan HTML dan CSS, tanpa JavaScript, tanpa build step.
+Halaman statis untuk menampilkan formulir dan tabel data mahasiswa ITS. Dibuat dengan HTML dan CSS, tanpa JavaScript.
 
 | Keterangan | Isi |
 | --- | --- |
@@ -40,14 +40,10 @@ Tabel berisi lima baris contoh dengan kolom NRP, Nama, Program Studi, Email, dan
 .
 ├── index.html     # markup halaman: navbar, formulir, tabel, pagination
 ├── style.css      # seluruh tampilan: variabel, layout, komponen, responsif
-├── PRD.md         # dokumen belajar struktur CSS untuk tugas ini
-├── README.md      # dokumentasi ini (Indonesia)
-└── README.en.md   # dokumentasi versi Inggris
+├── README.md      # dokumentasi
 ```
 
 ## Desain dan CSS
-
-`PRD.md` adalah catatan belajar, bukan spesifikasi. Potongan CSS di dalamnya memakai nilai contoh dan berbeda dari `style.css`. Pakai `style.css` sebagai sumber kebenaran.
 
 Palet dan radius didefinisikan sebagai variabel di `:root`:
 
@@ -60,11 +56,3 @@ Palet dan radius didefinisikan sebagai variabel di `:root`:
 | `--radius` | `14px` | Sudut kartu |
 
 `--danger`, `--secondary`, dan `--primary-dark` bernilai sama dengan `--primary`. Akibatnya tombol Hapus tidak berbeda warna dari tombol Edit.
-
-Hal lain yang perlu diketahui saat mengubah tampilan:
-
-- Judul kartu memakai Newsreader 600. Teks lain memakai Plus Jakarta Sans. Keduanya dimuat dari Google Fonts.
-- `.container` memakai CSS Grid dengan kolom `380px minmax(0, 1fr)`.
-- Tabel diberi `min-width: 680px` di dalam `.table-scroll` yang bisa digeser horizontal, jadi kolom tidak terpotong di layar sempit.
-- Breakpoint ada dua: 950px (grid jadi satu kolom) dan 650px (tautan navbar disembunyikan, padding mengecil, header tabel menumpuk, pagination rata kiri).
-- Aksesibilitas dasar sudah ada: landmark `header`/`main`/`nav`, `label` untuk setiap input, `aria-label` pada tombol aksi dan pagination, caption khusus pembaca layar, serta `:focus-visible`.
