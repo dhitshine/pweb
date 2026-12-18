@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Halaman Registrasi Split-Screen KomputaLab — Tugas 6 Pemrograman Web oleh Radhit Akriandra (NRP 5025251084)."
+    />
+    <title>Daftar Akun — KomputaLab</title>
+
+    <!-- Google Fonts: Merriweather, Source Sans 3, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5.3.3 & Bootstrap Icons CDN -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <!-- Custom Semantic Stylesheet -->
+    <link rel="stylesheet" href="assets/css/custom.css" />
+  </head>
+  <body>
+    <main class="container-fluid px-0">
+      <div class="row g-0 min-vh-100">
+        <!-- Left Brand / Editorial Info Panel (#0F2937) -->
+        <section
+          class="col-lg-5 kl-auth-aside d-flex flex-column justify-content-between p-4 p-lg-5"
+          aria-label="Keunggulan Bergabung di KomputaLab"
+        >
+          <!-- Geometric SVG Motif -->
+          <svg
+            class="kl-auth-aside-motif"
+            viewBox="0 0 600 900"
+            preserveAspectRatio="xMidYMid slice"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <g stroke="#FFFFFF" stroke-width="1">
+              <path d="M0 180L600 180M0 360L600 360M0 540L600 540M0 720L600 720" />
+              <path d="M180 0L180 900M360 0L360 900M540 0L540 900" />
+            </g>
+            <polygon points="360,180 540,360 360,540 180,360" stroke="#C47D2B" stroke-width="2" />
+            <circle cx="180" cy="720" r="95" stroke="#F3C485" stroke-width="1.5" stroke-dasharray="5 5" />
+          </svg>
+
+          <!-- Top Brand Navigation -->
+          <div class="kl-auth-aside-content d-flex align-items-center justify-content-between">
+            <a href="index.html" class="d-inline-flex align-items-center gap-2 text-white text-decoration-none">
+              <span
+                class="d-inline-flex align-items-center justify-content-center rounded"
+                style="width: 34px; height: 34px; background: rgba(196, 125, 43, 0.22); border: 1px solid rgba(243, 196, 133, 0.35);"
+                aria-hidden="true"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="3" width="8" height="8" rx="1.5" stroke="#F3C485" stroke-width="2" />
+                  <rect x="13" y="3" width="8" height="8" rx="1.5" stroke="#FFFFFF" stroke-width="2" />
+                  <rect x="3" y="13" width="8" height="8" rx="1.5" stroke="#FFFFFF" stroke-width="2" />
+                  <circle cx="17" cy="17" r="3.5" fill="#C47D2B" />
+                </svg>
+              </span>
+              <span class="font-editorial fw-bold fs-5">KomputaLab</span>
+            </a>
+
+            <a href="index.html" class="small text-white-50 text-decoration-none">
+              <i class="bi bi-arrow-left me-1"></i>Ke Portal
+            </a>
+          </div>
+
+          <!-- Middle Editorial Copy & Onboarding Highlights -->
+          <div class="kl-auth-aside-content my-5">
+            <span class="kl-banner-kicker font-mono-meta mb-3">
+              <i class="bi bi-mortarboard"></i> REGISTRASI ANGGOTA BARU
+            </span>
+            <h1 class="h2 mb-3">
+              Bangun Portofolio &amp; Arsip Belajar Informatika Anda
+            </h1>
+            <p class="small mb-4" style="color: rgba(255, 255, 255, 0.82); max-width: 420px;">
+              Satu akun untuk mengakses modul Pemrograman Web, Struktur Data, serta catatan teknis
+              terkurasi yang disusun untuk mahasiswa Informatika.
+            </p>
+
+            <div class="d-flex flex-column gap-3">
+              <div class="kl-auth-highlight">
+                <span class="kl-auth-highlight-icon" aria-hidden="true">
+                  <i class="bi bi-person-vcard"></i>
+                </span>
+                <div>
+                  <div class="fw-semibold small text-white">Identitas NRP / Username Unik</div>
+                  <div class="small" style="color: rgba(255, 255, 255, 0.72);">
+                    Mempermudah sinkronisasi kelas praktikum dan kelompok proyek akhir.
+                  </div>
+                </div>
+              </div>
+
+              <div class="kl-auth-highlight">
+                <span class="kl-auth-highlight-icon" aria-hidden="true">
+                  <i class="bi bi-key"></i>
+                </span>
+                <div>
+                  <div class="fw-semibold small text-white">Indikator Keamanan Kata Sandi</div>
+                  <div class="small" style="color: rgba(255, 255, 255, 0.72);">
+                    Evaluasi kekuatan kata sandi secara langsung sebelum akun dibuat.
+                  </div>
+                </div>
+              </div>
+
+              <div class="kl-auth-highlight">
+                <span class="kl-auth-highlight-icon" aria-hidden="true">
+                  <i class="bi bi-file-earmark-check"></i>
+                </span>
+                <div>
+                  <div class="fw-semibold small text-white">Etika Akademik Transparan</div>
+                  <div class="small" style="color: rgba(255, 255, 255, 0.72);">
+                    Ketentuan penggunaan portal dapat ditinjau kapan saja sebelum menyetujui.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Author Attribution -->
+          <div class="kl-auth-aside-content small" style="color: rgba(255, 255, 255, 0.65);">
+            <div>KomputaLab — Portal Akademik Informatika</div>
+            <div class="font-mono-meta mt-1">Radhit Akriandra · NRP 5025251084</div>
+          </div>
+        </section>
+
+        <!-- Right Registration Form Panel -->
+        <section
+          class="col-lg-7 kl-auth-panel d-flex flex-column justify-content-center align-items-center p-4 p-sm-5"
+          aria-labelledby="registerHeading"
+        >
+          <div class="kl-auth-card kl-auth-card-wide p-4 p-sm-5">
+            <div class="mb-4">
+              <div class="kl-section-eyebrow mb-1">Pendaftaran Akun</div>
+              <h2 class="h3 mb-1" id="registerHeading">Buat Akun KomputaLab</h2>
+              <p class="small text-secondary mb-0">
+                Lengkapi informasi di bawah ini untuk mulai mengakses seluruh sumber belajar.
+              </p>
+            </div>
+
+            <!-- Dynamic JS Feedback Alert -->
+            <div id="registerAlert" aria-live="polite"></div>
+
+            <form id="registerForm" novalidate>
+              <!-- Full Name & Username/NRP -->
+              <div class="row g-3">
+                <div class="col-md-6 mb-3 mb-md-0">
+                  <label for="regFullName" class="form-label fw-semibold small">Nama Lengkap</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="regFullName"
+                    name="fullName"
+                    placeholder="Radhit Akriandra"
+                    autocomplete="name"
+                    required
+                  />
+                  <div class="invalid-feedback">Nama lengkap minimal 3 karakter.</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label for="regUsername" class="form-label fw-semibold small">Username / NRP</label>
+                  <input
+                    type="text"
+                    class="form-control font-mono-meta"
+                    id="regUsername"
+                    name="username"
+                    placeholder="5025251084"
+                    autocomplete="username"
+                    required
+                  />
+                  <div class="invalid-feedback">
+                    Gunakan 4–24 karakter (huruf, angka, titik, atau garis bawah).
+                  </div>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="mb-3">
+                <label for="regEmail" class="form-label fw-semibold small">Alamat Email</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-white text-secondary">
+                    <i class="bi bi-envelope"></i>
+                  </span>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="regEmail"
+                    name="email"
+                    placeholder="nama@student.its.ac.id"
+                    autocomplete="email"
+                    required
+                  />
+                  <div class="invalid-feedback">Masukkan alamat email yang valid.</div>
+                </div>
+              </div>
+
+              <!-- Password with Show/Hide Toggle & Live Strength Meter -->
+              <div class="mb-3">
+                <label for="regPassword" class="form-label fw-semibold small">Kata Sandi</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-white text-secondary">
+                    <i class="bi bi-lock"></i>
+                  </span>
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="regPassword"
+                    name="password"
+                    placeholder="Minimal 8 karakter"
+                    autocomplete="new-password"
+                    required
+                  />
+                  <button
+                    class="btn kl-password-toggle"
+                    type="button"
+                    data-toggle-password="#regPassword"
+                    aria-label="Tampilkan kata sandi"
+                    aria-pressed="false"
+                  >
+                    <i class="bi bi-eye"></i>
+                  </button>
+                  <div class="invalid-feedback">
+                    Kata sandi minimal 8 karakter dan kombinasikan huruf besar/kecil atau angka.
+                  </div>
+                </div>
+
+                <!-- Live Strength Bar -->
+                <div class="mt-2">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="font-mono-meta text-secondary">KEKUATAN SANDI</span>
+                    <span id="passwordStrengthLabel" class="font-mono-meta fw-semibold text-secondary">
+                      Belum diisi
+                    </span>
+                  </div>
+                  <div class="kl-strength-track" aria-hidden="true">
+                    <div id="passwordStrengthBar" class="kl-strength-bar"></div>
+                  </div>
+                  <div class="d-flex flex-wrap gap-3 mt-2">
+                    <span id="reqLength" class="kl-req-item">
+                      <i class="bi bi-circle"></i> Min. 8 karakter
+                    </span>
+                    <span id="reqCase" class="kl-req-item">
+                      <i class="bi bi-circle"></i> Huruf besar &amp; kecil
+                    </span>
+                    <span id="reqNumberSymbol" class="kl-req-item">
+                      <i class="bi bi-circle"></i> Angka / simbol
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Confirm Password -->
+              <div class="mb-3">
+                <label for="regConfirmPassword" class="form-label fw-semibold small">
+                  Konfirmasi Kata Sandi
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text bg-white text-secondary">
+                    <i class="bi bi-shield-lock"></i>
+                  </span>
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="regConfirmPassword"
+                    name="confirmPassword"
+                    placeholder="Ulangi kata sandi di atas"
+                    autocomplete="new-password"
+                    required
+                  />
+                  <button
+                    class="btn kl-password-toggle"
+                    type="button"
+                    data-toggle-password="#regConfirmPassword"
+                    aria-label="Tampilkan konfirmasi kata sandi"
+                    aria-pressed="false"
+                  >
+                    <i class="bi bi-eye"></i>
+                  </button>
+                  <div class="invalid-feedback">
+                    Konfirmasi kata sandi harus sama persis dengan kata sandi di atas.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Terms & Conditions Checkbox + Modal Trigger -->
+              <div class="form-check mb-4">
+                <input class="form-check-input" type="checkbox" id="regTerms" required />
+                <label class="form-check-label small text-secondary" for="regTerms">
+                  Saya telah membaca dan menyetujui
+                  <button
+                    type="button"
+                    class="btn btn-link p-0 align-baseline small fw-semibold text-decoration-none"
+                    data-bs-toggle="modal"
+                    data-bs-target="#termsModal"
+                  >
+                    Syarat &amp; Ketentuan KomputaLab
+                  </button>
+                  .
+                </label>
+                <div class="invalid-feedback">
+                  Anda harus menyetujui Syarat &amp; Ketentuan terlebih dahulu.
+                </div>
+              </div>
+
+              <!-- Submit -->
+              <button type="submit" class="btn btn-kl-ochre w-100 py-2">
+                <i class="bi bi-person-plus me-1"></i>Daftar Akun Sekarang
+              </button>
+            </form>
+
+            <hr class="my-4" />
+
+            <div class="text-center small">
+              <p class="mb-2 text-secondary">
+                Sudah memiliki akun terdaftar?
+                <a href="login.html" class="fw-semibold text-decoration-none">Masuk di sini</a>
+              </p>
+              <a href="index.html" class="text-secondary text-decoration-none">
+                <i class="bi bi-house-door me-1"></i>Kembali ke Beranda Portal
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Terms & Conditions Bootstrap Modal -->
+    <div
+      class="modal fade"
+      id="termsModal"
+      tabindex="-1"
+      aria-labelledby="termsModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow">
+          <div class="modal-header border-bottom">
+            <div>
+              <div class="kl-section-eyebrow">Dokumen Akademik</div>
+              <h3 class="modal-title h5 mb-0" id="termsModalLabel">
+                Syarat &amp; Ketentuan KomputaLab
+              </h3>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body small text-secondary">
+            <h4 class="h6 text-dark">1. Penggunaan Materi Pembelajaran</h4>
+            <p>
+              Seluruh modul praktikum, catatan kuliah, dan contoh kode di KomputaLab disediakan
+              untuk mendukung proses belajar mahasiswa Informatika secara etis dan bertanggung jawab.
+            </p>
+
+            <h4 class="h6 text-dark">2. Integritas &amp; Orisinalitas Tugas</h4>
+            <p>
+              Pengguna wajib menjaga kejujuran akademik. Referensi yang tersedia digunakan sebagai
+              bahan pemahaman konsep, bukan untuk disalin mentah pada tugas evaluasi mata kuliah.
+            </p>
+
+            <h4 class="h6 text-dark">3. Privasi &amp; Keamanan Akun</h4>
+            <p class="mb-0">
+              Data pendaftaran pada halaman ini hanya digunakan sebagai simulasi validasi sisi klien
+              (client-side) untuk Tugas 6 Pemrograman Web dan tidak dikirimkan ke server eksternal.
+            </p>
+          </div>
+          <div class="modal-footer border-top">
+            <button type="button" class="btn btn-kl-outline btn-sm px-3" data-bs-dismiss="modal">
+              Tutup
+            </button>
+            <button
+              type="button"
+              class="btn btn-kl-navy btn-sm px-3"
+              id="acceptTermsBtn"
+              data-bs-dismiss="modal"
+            >
+              Saya Mengerti &amp; Setuju
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5.3.3 Bundle JS & Auth Validation Script -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script src="assets/js/auth.js"></script>
+  </body>
+</html>

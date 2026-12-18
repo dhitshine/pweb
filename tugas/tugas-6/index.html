@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="KomputaLab — Portal Akademik & Sumber Belajar Informatika berbasis Bootstrap 5.3 oleh Radhit Akriandra (NRP 5025251084)."
+    />
+    <title>KomputaLab — Portal Akademik &amp; Sumber Belajar Informatika</title>
+
+    <!-- Google Fonts: Merriweather, Source Sans 3, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5.3.3 & Bootstrap Icons CDN -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <!-- Custom Semantic Stylesheet -->
+    <link rel="stylesheet" href="assets/css/custom.css" />
+  </head>
+  <body>
+    <!-- Responsive Navbar -->
+    <header class="sticky-top">
+      <nav class="navbar navbar-expand-lg kl-navbar py-2" aria-label="Navigasi Utama KomputaLab">
+        <div class="container">
+          <a class="kl-brand" href="index.html">
+            <span class="kl-brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="8" height="8" rx="1.5" stroke="#F3C485" stroke-width="2" />
+                <rect x="13" y="3" width="8" height="8" rx="1.5" stroke="#FFFFFF" stroke-width="2" />
+                <rect x="3" y="13" width="8" height="8" rx="1.5" stroke="#FFFFFF" stroke-width="2" />
+                <circle cx="17" cy="17" r="3.5" fill="#C47D2B" />
+              </svg>
+            </span>
+            <span>KomputaLab</span>
+          </a>
+
+          <button
+            class="navbar-toggler border-0 shadow-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar"
+            aria-expanded="false"
+            aria-label="Buka menu navigasi"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav me-auto ms-lg-4 mb-2 mb-lg-0 gap-lg-1">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="index.html">Beranda</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#modul-unggulan">Modul</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#daftar-artikel">Artikel</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#jadwal-kuliah">Jadwal</a>
+              </li>
+            </ul>
+
+            <div class="d-flex flex-column flex-lg-row gap-2 pt-2 pt-lg-0">
+              <a href="login.html" class="btn btn-kl-outline btn-sm px-3 py-2">
+                <i class="bi bi-box-arrow-in-right me-1"></i>Masuk
+              </a>
+              <a href="register.html" class="btn btn-kl-ochre btn-sm px-3 py-2">
+                <i class="bi bi-person-plus me-1"></i>Daftar Akun
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Portal Content (Bootstrap 12-Column Grid: col-lg-3 Sidebar + col-lg-9 Main) -->
+    <main class="container py-4 py-lg-5">
+      <div class="row g-4">
+        <!-- Left Sticky Sidebar (3 Columns on lg+) -->
+        <aside class="col-lg-3" aria-label="Navigasi dan Informasi Portal">
+          <div class="kl-sidebar-sticky d-flex flex-column gap-4">
+            <!-- Menu List Group -->
+            <section class="kl-card overflow-hidden">
+              <div class="px-3 py-2 border-bottom bg-white d-flex align-items-center justify-content-between">
+                <span class="kl-section-eyebrow">Navigasi Portal</span>
+                <span class="font-mono-meta text-secondary">v2.6</span>
+              </div>
+              <div class="list-group list-group-flush kl-sidebar-menu">
+                <a href="index.html" class="list-group-item list-group-item-action active" aria-current="true">
+                  <span><i class="bi bi-grid-1x2 me-2"></i>Ringkasan Portal</span>
+                  <span class="kl-menu-badge">Aktif</span>
+                </a>
+                <a href="#modul-unggulan" class="list-group-item list-group-item-action">
+                  <span><i class="bi bi-journal-code me-2"></i>Modul Praktikum</span>
+                  <span class="kl-menu-badge">03</span>
+                </a>
+                <a href="#daftar-artikel" class="list-group-item list-group-item-action">
+                  <span><i class="bi bi-file-earmark-text me-2"></i>Artikel Riset</span>
+                  <span class="kl-menu-badge">04</span>
+                </a>
+                <a href="login.html" class="list-group-item list-group-item-action">
+                  <span><i class="bi bi-shield-lock me-2"></i>Portal Masuk</span>
+                  <i class="bi bi-chevron-right small text-secondary"></i>
+                </a>
+                <a href="register.html" class="list-group-item list-group-item-action">
+                  <span><i class="bi bi-person-badge me-2"></i>Registrasi Mahasiswa</span>
+                  <i class="bi bi-chevron-right small text-secondary"></i>
+                </a>
+              </div>
+            </section>
+
+            <!-- Quick Stats Card -->
+            <section class="kl-card p-3">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <h2 class="h6 mb-0">Statistik Akademik</h2>
+                <span class="kl-tag kl-tag-ochre">GASAL</span>
+              </div>
+              <div class="row g-2">
+                <div class="col-6">
+                  <div class="kl-stat-tile">
+                    <div class="kl-stat-value">24</div>
+                    <div class="kl-stat-label">Modul Aktif</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="kl-stat-tile">
+                    <div class="kl-stat-value">18</div>
+                    <div class="kl-stat-label">Lab Selesai</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="kl-stat-tile">
+                    <div class="kl-stat-value">142</div>
+                    <div class="kl-stat-label">Kontributor</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="kl-stat-tile">
+                    <div class="kl-stat-value">96%</div>
+                    <div class="kl-stat-label">Ketepatan</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Upcoming Schedule Card -->
+            <section class="kl-card p-3" id="jadwal-kuliah">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <h2 class="h6 mb-0">Jadwal Mendatang</h2>
+                <i class="bi bi-calendar3 text-secondary"></i>
+              </div>
+
+              <div class="kl-schedule-item">
+                <div class="font-mono-meta text-secondary">KAMIS · 13:30 WIB</div>
+                <div class="fw-semibold small mt-1">Asistensi Pemrograman Web</div>
+                <div class="small text-secondary">Lab Rekayasa Perangkat Lunak · Ruang IF-104</div>
+              </div>
+
+              <div class="kl-schedule-item">
+                <div class="font-mono-meta text-secondary">JUMAT · 09:00 WIB</div>
+                <div class="fw-semibold small mt-1">Klinik Struktur Data &amp; Graf</div>
+                <div class="small text-secondary">Auditorium Departemen Informatika</div>
+              </div>
+
+              <div class="kl-schedule-item">
+                <div class="font-mono-meta text-secondary">SENIN · 15:00 WIB</div>
+                <div class="fw-semibold small mt-1">Evaluasi Proyek Sistem Jaringan</div>
+                <div class="small text-secondary">Lab Jaringan Komputer · Ruang IF-208</div>
+              </div>
+            </section>
+          </div>
+        </aside>
+
+        <!-- Main Content Area (9 Columns on lg+) -->
+        <div class="col-lg-9 d-flex flex-column gap-4">
+          <!-- Editorial Banner -->
+          <section class="kl-editorial-banner">
+            <svg
+              class="kl-banner-pattern"
+              viewBox="0 0 240 240"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <circle cx="180" cy="180" r="110" stroke="#F3C485" stroke-width="1.5" />
+              <circle cx="180" cy="180" r="76" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="6 6" />
+              <circle cx="180" cy="180" r="42" stroke="#C47D2B" stroke-width="2" />
+              <path d="M40 180H240M180 40V240" stroke="#FFFFFF" stroke-width="1" />
+            </svg>
+
+            <div class="position-relative" style="max-width: 650px">
+              <span class="kl-banner-kicker font-mono-meta mb-3">
+                <i class="bi bi-compass"></i> PORTAL AKADEMIK · INFORMATIKA
+              </span>
+              <h1 class="mb-3">
+                Pusat Referensi Terkurasi untuk Praktikum, Arsitektur Web, dan Riset Komputasi
+              </h1>
+              <p class="mb-4">
+                KomputaLab menghimpun catatan kuliah, panduan praktikum terstruktur, serta kajian teknis
+                mahasiswa agar proses belajar rekayasa perangkat lunak berjalan lebih sistematis.
+              </p>
+              <div class="d-flex flex-wrap gap-2">
+                <a href="#modul-unggulan" class="btn btn-kl-ochre px-4 py-2">
+                  Jelajahi Modul <i class="bi bi-arrow-down-short ms-1"></i>
+                </a>
+                <a href="login.html" class="btn btn-outline-light px-4 py-2">
+                  Masuk ke Akun
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3 Feature Cards (row-cols-1 row-cols-md-3) -->
+          <section id="modul-unggulan" aria-labelledby="heading-modul">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+              <div>
+                <div class="kl-section-eyebrow">Kurikulum Inti</div>
+                <h2 class="h4 mb-0" id="heading-modul">Jalur Pembelajaran Utama</h2>
+              </div>
+              <span class="font-mono-meta text-secondary">3 TRACK AKTIF</span>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-3 g-3">
+              <div class="col">
+                <article class="card kl-feature-card h-100">
+                  <div class="card-body d-flex flex-column">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                      <span class="kl-icon-box" aria-hidden="true">
+                        <i class="bi bi-layout-text-window-reverse"></i>
+                      </span>
+                      <span class="kl-tag">IF-204</span>
+                    </div>
+                    <h3 class="h5 mb-2">Pemrograman Web Modern</h3>
+                    <p class="small text-secondary mb-4 flex-grow-1">
+                      Mempelajari struktur HTML5 semantik, sistem grid responsif Bootstrap 5,
+                      token desain CSS, serta validasi antarmuka berbasis JavaScript.
+                    </p>
+                    <div class="d-flex align-items-center justify-content-between pt-2 border-top small">
+                      <span class="font-mono-meta text-secondary">8 Modul</span>
+                      <a href="#daftar-artikel" class="fw-semibold text-decoration-none">
+                        Lihat Materi &rarr;
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="col">
+                <article class="card kl-feature-card h-100">
+                  <div class="card-body d-flex flex-column">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                      <span class="kl-icon-box" aria-hidden="true">
+                        <i class="bi bi-diagram-3"></i>
+                      </span>
+                      <span class="kl-tag">IF-201</span>
+                    </div>
+                    <h3 class="h5 mb-2">Struktur Data &amp; Algoritma</h3>
+                    <p class="small text-secondary mb-4 flex-grow-1">
+                      Analisis kompleksitas asimtotik, representasi graf, pohon pencarian seimbang,
+                      dan strategi pemrograman dinamis untuk kasus komputasi nyata.
+                    </p>
+                    <div class="d-flex align-items-center justify-content-between pt-2 border-top small">
+                      <span class="font-mono-meta text-secondary">10 Modul</span>
+                      <a href="#daftar-artikel" class="fw-semibold text-decoration-none">
+                        Lihat Materi &rarr;
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="col">
+                <article class="card kl-feature-card h-100">
+                  <div class="card-body d-flex flex-column">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                      <span class="kl-icon-box" aria-hidden="true">
+                        <i class="bi bi-hdd-network"></i>
+                      </span>
+                      <span class="kl-tag">IF-305</span>
+                    </div>
+                    <h3 class="h5 mb-2">Sistem &amp; Jaringan Komputer</h3>
+                    <p class="small text-secondary mb-4 flex-grow-1">
+                      Pemahaman mendalam mengenai arsitektur TCP/IP, pengelolaan proses sistem
+                      operasi, keamanan transport HTTP/TLS, dan praktik deployment layanan.
+                    </p>
+                    <div class="d-flex align-items-center justify-content-between pt-2 border-top small">
+                      <span class="font-mono-meta text-secondary">6 Modul</span>
+                      <a href="#daftar-artikel" class="fw-semibold text-decoration-none">
+                        Lihat Materi &rarr;
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- Structured Article List -->
+          <section id="daftar-artikel" aria-labelledby="heading-artikel">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+              <div>
+                <div class="kl-section-eyebrow">Publikasi Terbaru</div>
+                <h2 class="h4 mb-0" id="heading-artikel">Artikel &amp; Catatan Praktikum</h2>
+              </div>
+              <span class="font-mono-meta text-secondary">DIPERBARUI MINGGU INI</span>
+            </div>
+
+            <div class="d-flex flex-column gap-3">
+              <article class="kl-article-card">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                  <span class="kl-tag kl-tag-ochre">FRONTEND</span>
+                  <span class="font-mono-meta text-secondary">14 OKT 2026 · 6 MENIT BACA</span>
+                </div>
+                <h3 class="kl-article-title mb-2">
+                  Membangun Tata Letak Portal Dua Kolom yang Stabil dengan Bootstrap 12-Column Grid
+                </h3>
+                <p class="small text-secondary mb-3">
+                  Pembahasan teknis mengenai pemanfaatan kombinasi <code>container</code>,
+                  <code>row</code>, <code>col-lg-3</code> sticky sidebar, dan <code>col-lg-9</code>
+                  agar konten tetap mudah dibaca dari layar ponsel hingga monitor lebar.
+                </p>
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 small">
+                  <span class="text-secondary">
+                    <i class="bi bi-person-circle me-1"></i>Radhit Akriandra
+                  </span>
+                  <span class="font-mono-meta text-secondary">#bootstrap5 #grid-system</span>
+                </div>
+              </article>
+
+              <article class="kl-article-card">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                  <span class="kl-tag">UI ENGINEERING</span>
+                  <span class="font-mono-meta text-secondary">11 OKT 2026 · 5 MENIT BACA</span>
+                </div>
+                <h3 class="kl-article-title mb-2">
+                  Pola Validasi Formulir Autentikasi: Umpan Balik Instan dan Aksesibilitas Input
+                </h3>
+                <p class="small text-secondary mb-3">
+                  Mengintegrasikan kelas <code>is-valid</code> dan <code>is-invalid</code> milik
+                  Bootstrap 5 dengan skrip JavaScript murni untuk memeriksa kekuatan kata sandi,
+                  kecocokan konfirmasi, serta persetujuan ketentuan layanan.
+                </p>
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 small">
+                  <span class="text-secondary">
+                    <i class="bi bi-person-circle me-1"></i>Tim Asisten PWeb
+                  </span>
+                  <a href="register.html" class="fw-semibold text-decoration-none">
+                    Coba Demo Form &rarr;
+                  </a>
+                </div>
+              </article>
+
+              <article class="kl-article-card">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                  <span class="kl-tag">DESAIN SISTEM</span>
+                  <span class="font-mono-meta text-secondary">08 OKT 2026 · 4 MENIT BACA</span>
+                </div>
+                <h3 class="kl-article-title mb-2">
+                  Menyesuaikan Tema Bootstrap 5 Menggunakan Variabel CSS Semantik Tanpa Override Berlebih
+                </h3>
+                <p class="small text-secondary mb-3">
+                  Bagaimana menimpa token warna inti seperti <code>--bs-body-bg</code> dan
+                  <code>--bs-primary</code> menggunakan custom properties di <code>:root</code>
+                  sehingga komponen bawaan tetap konsisten dengan identitas visual kampus.
+                </p>
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 small">
+                  <span class="text-secondary">
+                    <i class="bi bi-person-circle me-1"></i>Lab Rekayasa Perangkat Lunak
+                  </span>
+                  <span class="font-mono-meta text-secondary">#css-variables #theming</span>
+                </div>
+              </article>
+
+              <article class="kl-article-card">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                  <span class="kl-tag">AKADEMIK</span>
+                  <span class="font-mono-meta text-secondary">04 OKT 2026 · 7 MENIT BACA</span>
+                </div>
+                <h3 class="kl-article-title mb-2">
+                  Daftar Periksa Evaluasi Antarmuka Responsif Sebelum Pengumpulan Tugas Praktikum
+                </h3>
+                <p class="small text-secondary mb-3">
+                  Panduan ringkas menguji breakpoint <code>sm</code>, <code>md</code>, dan
+                  <code>lg</code>, kontras tipografi, navigasi keyboard pada modal, serta perilaku
+                  navbar collapse pada perangkat seluler.
+                </p>
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 small">
+                  <span class="text-secondary">
+                    <i class="bi bi-person-circle me-1"></i>Radhit Akriandra
+                  </span>
+                  <a href="login.html" class="fw-semibold text-decoration-none">
+                    Buka Halaman Login &rarr;
+                  </a>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Full-Width Responsive Footer (col-12) -->
+    <footer class="kl-footer mt-5 py-4">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-12">
+            <div class="row g-4 align-items-start">
+              <div class="col-md-6">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <span class="fw-bold font-editorial text-white fs-5">KomputaLab</span>
+                  <span class="font-mono-meta px-2 py-1 rounded" style="background: rgba(196, 125, 43, 0.22); color: #f3c485;">
+                    PWEB · TUGAS 6
+                  </span>
+                </div>
+                <p class="small mb-0" style="max-width: 460px;">
+                  Portal Akademik &amp; Sumber Belajar Informatika yang dirancang untuk memenuhi
+                  Latihan 1 &amp; Latihan 2 Pertemuan 7 Pemrograman Web menggunakan Bootstrap 5.3.
+                </p>
+              </div>
+
+              <div class="col-6 col-md-3">
+                <h3 class="h6 text-white mb-2">Halaman</h3>
+                <ul class="list-unstyled small d-flex flex-column gap-1 mb-0">
+                  <li><a href="index.html">Beranda Portal</a></li>
+                  <li><a href="login.html">Halaman Masuk (Login)</a></li>
+                  <li><a href="register.html">Halaman Daftar (Register)</a></li>
+                </ul>
+              </div>
+
+              <div class="col-6 col-md-3">
+                <h3 class="h6 text-white mb-2">Identitas Pembuat</h3>
+                <ul class="list-unstyled small d-flex flex-column gap-1 mb-0">
+                  <li><strong>Radhit Akriandra</strong></li>
+                  <li class="font-mono-meta">NRP 5025251084</li>
+                  <li>Teknik Informatika</li>
+                </ul>
+              </div>
+            </div>
+
+            <hr class="kl-footer-divider my-3" />
+
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 small">
+              <span>&copy; 2026 KomputaLab — Radhit Akriandra (NRP 5025251084).</span>
+              <span class="font-mono-meta">Bootstrap 5.3 · Semantic CSS · Responsive Grid</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5.3.3 Bundle JS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

@@ -1,0 +1,610 @@
+/* ============================================================================
+ * Tema Visual: PPDB Online SMK Cendekia Teknologi Surabaya (Multi-User RBAC)
+ * Palet      : Deep Forest Green (#14453D) + Warm Gold (#C48B28) + Ivory (#F7F6F1)
+ * Tipografi  : Merriweather (Heading) + Plus Jakarta Sans (Body) + JetBrains Mono
+ * ============================================================================ */
+
+:root {
+  --ct-forest: #14453D;
+  --ct-forest-dark: #0E332D;
+  --ct-forest-soft: #E8F0EE;
+  --ct-gold: #C48B28;
+  --ct-gold-dark: #A6731C;
+  --ct-gold-soft: #FBF4E4;
+  --ct-ivory: #F7F6F1;
+  --ct-surface: #FFFFFF;
+  --ct-border: #E2DFD5;
+  --ct-ink: #1B2925;
+  --ct-muted: #5B6B66;
+  --ct-success-bg: #E6F4EC;
+  --ct-success-ink: #135D3A;
+  --ct-warning-bg: #FEF5E3;
+  --ct-warning-ink: #8C5A08;
+  --ct-danger-bg: #FDECEB;
+  --ct-danger-ink: #992620;
+  --ct-info-bg: #E7F0F9;
+  --ct-info-ink: #184A7A;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--ct-ivory);
+  color: var(--ct-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: 'Merriweather', Georgia, serif;
+  color: var(--ct-forest);
+  letter-spacing: -0.01em;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875em;
+}
+
+/* Navbar */
+.navbar-cendekia {
+  background-color: var(--ct-forest);
+  border-bottom: 3px solid var(--ct-gold);
+  box-shadow: 0 2px 10px rgba(14, 51, 45, 0.12);
+}
+
+.brand-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background-color: var(--ct-gold);
+  color: #FFFFFF;
+  font-family: 'Merriweather', Georgia, serif;
+  font-weight: 900;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.brand-title {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.brand-subtitle {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.78);
+  letter-spacing: 0.03em;
+}
+
+.navbar-cendekia .nav-link {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.navbar-cendekia .nav-link:hover,
+.navbar-cendekia .nav-link.active {
+  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.navbar-cendekia .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+.nav-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  font-size: 0.82rem;
+}
+
+.nav-user-name {
+  font-weight: 600;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Buttons */
+.btn-forest {
+  background-color: var(--ct-forest);
+  border-color: var(--ct-forest);
+  color: #FFFFFF;
+}
+
+.btn-forest:hover,
+.btn-forest:focus {
+  background-color: var(--ct-forest-dark);
+  border-color: var(--ct-forest-dark);
+  color: #FFFFFF;
+}
+
+.btn-outline-forest {
+  border-color: var(--ct-forest);
+  color: var(--ct-forest);
+  background-color: transparent;
+}
+
+.btn-outline-forest:hover,
+.btn-outline-forest:focus {
+  background-color: var(--ct-forest);
+  color: #FFFFFF;
+}
+
+.btn-gold {
+  background-color: var(--ct-gold);
+  border-color: var(--ct-gold);
+  color: #FFFFFF;
+}
+
+.btn-gold:hover,
+.btn-gold:focus,
+.btn-gold.active {
+  background-color: var(--ct-gold-dark);
+  border-color: var(--ct-gold-dark);
+  color: #FFFFFF;
+}
+
+/* Hero Banner */
+.hero-cendekia {
+  background-color: var(--ct-forest);
+  color: #FFFFFF;
+  border-radius: 14px;
+  padding: 2.25rem 2.5rem;
+  border-left: 6px solid var(--ct-gold);
+  box-shadow: 0 8px 24px rgba(20, 69, 61, 0.12);
+}
+
+.hero-cendekia h1 {
+  color: #FFFFFF;
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  line-height: 1.3;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #F6D89A;
+  margin-bottom: 0.5rem;
+}
+
+.hero-lead {
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 62ch;
+}
+
+/* Cards & Surfaces */
+.card-cendekia {
+  background-color: var(--ct-surface);
+  border: 1px solid var(--ct-border);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(27, 41, 37, 0.04);
+}
+
+.stat-card {
+  background-color: var(--ct-surface);
+  border: 1px solid var(--ct-border);
+  border-top: 3px solid var(--ct-forest);
+  border-radius: 12px;
+  padding: 1.25rem 1.35rem;
+  height: 100%;
+}
+
+.stat-card.stat-gold {
+  border-top-color: var(--ct-gold);
+}
+
+.stat-card.stat-success {
+  border-top-color: var(--ct-success-ink);
+}
+
+.stat-card.stat-danger {
+  border-top-color: var(--ct-danger-ink);
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ct-muted);
+}
+
+.stat-value {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: var(--ct-ink);
+  line-height: 1.2;
+}
+
+/* Jurusan & Quota Progress */
+.jurusan-kode {
+  display: inline-block;
+  background-color: var(--ct-forest-soft);
+  color: var(--ct-forest);
+  border: 1px solid rgba(20, 69, 61, 0.16);
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.progress-cendekia {
+  height: 9px;
+  background-color: #EBE8DF;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-cendekia .progress-bar {
+  background-color: var(--ct-forest);
+  border-radius: 999px;
+}
+
+.progress-cendekia .progress-bar.bg-gold {
+  background-color: var(--ct-gold);
+}
+
+/* Status & Role Badges */
+.badge-status,
+.badge-role {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.badge-status-diterima {
+  background-color: var(--ct-success-bg);
+  color: var(--ct-success-ink);
+}
+
+.badge-status-menunggu {
+  background-color: var(--ct-warning-bg);
+  color: var(--ct-warning-ink);
+}
+
+.badge-status-ditolak {
+  background-color: var(--ct-danger-bg);
+  color: var(--ct-danger-ink);
+}
+
+.badge-role-admin {
+  background-color: #F6E6C2;
+  color: #6B4405;
+  border: 1px solid rgba(196, 139, 40, 0.35);
+}
+
+.badge-role-pegawai {
+  background-color: var(--ct-forest-soft);
+  color: var(--ct-forest);
+  border: 1px solid rgba(20, 69, 61, 0.22);
+}
+
+.badge-role-pengurus {
+  background-color: var(--ct-info-bg);
+  color: var(--ct-info-ink);
+  border: 1px solid rgba(24, 74, 122, 0.22);
+}
+
+.badge-role-siswa {
+  background-color: #EFECE5;
+  color: #42504C;
+  border: 1px solid rgba(66, 80, 76, 0.2);
+}
+
+/* Login Split-Screen & Demo Credentials */
+.login-shell {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--ct-border);
+  background-color: var(--ct-surface);
+  box-shadow: 0 12px 32px rgba(20, 69, 61, 0.08);
+}
+
+.login-hero-panel {
+  background: linear-gradient(155deg, var(--ct-forest) 0%, var(--ct-forest-dark) 100%);
+  color: #FFFFFF;
+  padding: 2.5rem 2.25rem;
+  border-right: 4px solid var(--ct-gold);
+}
+
+.login-hero-panel h1,
+.login-hero-panel h2 {
+  color: #FFFFFF;
+}
+
+.demo-cred-card {
+  background-color: #FAF8F2;
+  border: 1px solid var(--ct-border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+}
+
+.demo-cred-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid #E5E1D6;
+  background-color: #FFFFFF;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  cursor: pointer;
+}
+
+.demo-cred-btn:hover {
+  border-color: var(--ct-gold);
+  background-color: var(--ct-gold-soft);
+}
+
+/* 403 Forbidden Panel */
+.forbidden-card {
+  border-top: 5px solid var(--ct-danger-ink);
+}
+
+.forbidden-code {
+  font-size: 3.25rem;
+  font-weight: 700;
+  color: var(--ct-danger-ink);
+  line-height: 1;
+}
+
+/* Tables */
+.table-cendekia thead th {
+  background-color: #F2EFE7;
+  color: var(--ct-forest);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid var(--ct-border);
+  white-space: nowrap;
+}
+
+.table-cendekia tbody td {
+  vertical-align: middle;
+  border-color: #EFECE3;
+}
+
+.table-cendekia tbody tr:hover {
+  background-color: #FAF9F5;
+}
+
+/* Forms */
+.form-label {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--ct-ink);
+}
+
+.form-control,
+.form-select {
+  border-color: #D5D1C5;
+  border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--ct-forest);
+  box-shadow: 0 0 0 0.2rem rgba(20, 69, 61, 0.16);
+}
+
+.section-divider {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ct-forest);
+  border-bottom: 1px solid var(--ct-border);
+  padding-bottom: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.verifikasi-panel {
+  background-color: var(--ct-gold-soft);
+  border: 1px solid #EBD7AE;
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+/* ============================================================================
+ * Pas Foto 3x4 — Thumbnail Tabel, Preview Form, & Bingkai Detail
+ * ============================================================================ */
+
+.pas-foto-thumb {
+  width: 42px;
+  height: 56px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--ct-border);
+  background-color: var(--ct-ivory);
+  display: block;
+  flex-shrink: 0;
+}
+
+.pas-foto-fallback {
+  width: 42px;
+  height: 56px;
+  aspect-ratio: 3 / 4;
+  border-radius: 6px;
+  border: 1px solid rgba(20, 69, 61, 0.18);
+  background-color: var(--ct-forest-soft);
+  color: var(--ct-forest);
+  font-family: 'Merriweather', Georgia, serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.pas-foto-upload-panel {
+  background-color: #FAF9F4;
+  border: 1px solid var(--ct-border);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.pas-foto-preview-box {
+  width: 144px;
+  height: 192px;
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  border: 2px dashed #C7C2B4;
+  background-color: var(--ct-surface);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.pas-foto-preview-box.has-photo {
+  border-style: solid;
+  border-color: var(--ct-gold);
+  box-shadow: 0 4px 12px rgba(20, 69, 61, 0.1);
+}
+
+.pas-foto-preview-box.is-dimmed {
+  opacity: 0.35;
+  border-style: dashed;
+  border-color: var(--ct-danger-ink);
+}
+
+.pas-foto-preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pas-foto-placeholder {
+  text-align: center;
+  padding: 0.75rem;
+  color: var(--ct-muted);
+}
+
+.pas-foto-placeholder-ratio {
+  display: inline-block;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ct-forest);
+  background-color: var(--ct-forest-soft);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  margin-bottom: 0.45rem;
+}
+
+.pas-foto-detail-frame {
+  width: 180px;
+  height: 240px;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  border: 3px solid var(--ct-gold);
+  background-color: var(--ct-ivory);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(20, 69, 61, 0.12);
+  margin-inline: auto;
+}
+
+.pas-foto-detail-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pas-foto-detail-fallback {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, var(--ct-forest-soft) 0%, #DCE8E5 100%);
+  color: var(--ct-forest);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+}
+
+.pas-foto-detail-initials {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.detail-list {
+  margin-bottom: 0;
+}
+
+.detail-list dt {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ct-muted);
+  margin-bottom: 0.15rem;
+}
+
+.detail-list dd {
+  font-size: 0.95rem;
+  color: var(--ct-ink);
+  margin-bottom: 0.9rem;
+}
+
+/* Footer */
+.footer-cendekia {
+  background-color: var(--ct-forest-dark);
+  border-top: 3px solid var(--ct-gold);
+}
+
+.footer-muted {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+@media (max-width: 991.98px) {
+  .login-hero-panel {
+    border-right: none;
+    border-bottom: 4px solid var(--ct-gold);
+    padding: 1.75rem 1.5rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero-cendekia {
+    padding: 1.5rem 1.35rem;
+  }
+}

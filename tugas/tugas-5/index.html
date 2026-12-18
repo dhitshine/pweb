@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Radhit Akriandra (5025251084)" />
+  <meta name="description" content="Tugas 5 Pemrograman Web — Form Registrasi Mahasiswa dan Validator Email interaktif berbasis JavaScript." />
+  <title>Tugas 5 PWEB — Registrasi Mahasiswa & Validator Email</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Left Sidebar (Desktop) / Top Navigation (Mobile) -->
+    <aside class="sidebar" aria-label="Navigasi Utama">
+      <div class="sidebar-top">
+        <a href="#beranda" class="brand" data-nav="beranda">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-title">PWEB Tugas 5</span>
+            <span class="brand-sub">Validasi Form JS</span>
+          </span>
+        </a>
+
+        <nav class="nav-list" aria-label="Menu Modul">
+          <a href="#beranda" class="nav-item is-active" data-nav="beranda">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+            <span class="nav-label">Ringkasan</span>
+          </a>
+
+          <a href="#registrasi" class="nav-item" data-nav="registrasi">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <line x1="19" y1="8" x2="19" y2="14"></line>
+              <line x1="22" y1="11" x2="16" y2="11"></line>
+            </svg>
+            <span class="nav-label">Tugas 1: Registrasi</span>
+            <span class="nav-badge mono" id="navRegCount">0</span>
+          </a>
+
+          <a href="#email" class="nav-item" data-nav="email">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span class="nav-label">Tugas 2: Email</span>
+            <span class="nav-badge mono" id="navEmailCount">0</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="author-card">
+          <span class="author-eyebrow">Disusun oleh</span>
+          <strong class="author-name">Radhit Akriandra</strong>
+          <span class="author-nrp mono">NRP 5025251084</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace" id="mainWorkspace">
+      <!-- VIEW 1: BERANDA / OVERVIEW -->
+      <section class="view is-active" id="view-beranda" data-view="beranda" aria-labelledby="berandaHeading">
+        <header class="view-header">
+          <span class="eyebrow mono">PEMROGRAMAN WEB &middot; PERTEMUAN 6 / TUGAS 5</span>
+          <h1 id="berandaHeading">Validasi Formulir Mahasiswa &amp; Pemeriksa Format Email</h1>
+          <p class="lead">
+            Dua modul validasi sisi klien menggunakan JavaScript murni: pendaftaran mahasiswa dengan autocomplete dan pemeriksaan keunikan NRP, serta pemeriksa alamat email berbasis ekspresi reguler dengan deteksi salah ketik domain.
+          </p>
+        </header>
+
+        <div class="metrics-grid" aria-label="Ringkasan Data Tersimpan">
+          <article class="metric-card">
+            <span class="metric-label">Mahasiswa Terdaftar</span>
+            <strong class="metric-value mono" id="overviewRegTotal">0</strong>
+            <span class="metric-note">Tersimpan di localStorage</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Riwayat Uji Email</span>
+            <strong class="metric-value mono" id="overviewEmailTotal">0</strong>
+            <span class="metric-note">Pemeriksaan satuan tercatat</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Email Valid / Tidak Valid</span>
+            <strong class="metric-value mono">
+              <span class="text-success" id="overviewEmailValid">0</span>
+              <span class="metric-sep">/</span>
+              <span class="text-error" id="overviewEmailInvalid">0</span>
+            </strong>
+            <span class="metric-note">Rasio hasil riwayat aktif</span>
+          </article>
+        </div>
+
+        <div class="module-grid">
+          <article class="module-card">
+            <div class="module-top">
+              <span class="tag mono">TUGAS 01</span>
+              <h2>Form Registrasi Mahasiswa</h2>
+              <p>
+                Formulir pendaftaran 9 kolom dengan validasi langsung saat mengetik dan saat keluar kolom (on-blur), saran nama mahasiswa otomatis dengan navigasi keyboard, indikator kekuatan kata sandi, serta panel daftar pendaftar.
+              </p>
+            </div>
+            <ul class="feature-list">
+              <li>Autocomplete nama lengkap (panah &uarr;/&darr; + Enter) otomatis mengisi NRP, Prodi, &amp; Email</li>
+              <li>Validasi NRP 10 digit unik, No. HP Indonesia (<code class="mono">08</code> / <code class="mono">+628</code>), &amp; password kuat</li>
+              <li>Persistensi data mahasiswa dengan tombol hapus satuan maupun massal</li>
+            </ul>
+            <div class="module-actions">
+              <a href="#registrasi" class="btn btn-primary" data-nav="registrasi">Buka Form Registrasi</a>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-top">
+              <span class="tag mono">TUGAS 02</span>
+              <h2>Validator Email &amp; Uji Massal</h2>
+              <p>
+                Alat verifikasi struktur alamat email secara real-time menggunakan regex standar, daftar periksa 6 aturan interaktif, pendeteksi typo domain populer dengan perbaikan satu klik, riwayat pengujian, dan mode validasi massal.
+              </p>
+            </div>
+            <ul class="feature-list">
+              <li>Checklist 6 aturan langsung: tanpa spasi, satu <code class="mono">@</code>, local-part, tanpa titik ganda, domain, TLD</li>
+              <li>Deteksi salah ketik domain (<code class="mono">gmial.com</code>, <code class="mono">yaho.com</code>, <code class="mono">outlok.com</code>, <code class="mono">hotmial.com</code>)</li>
+              <li>Validasi banyak email sekaligus (dipisahkan koma atau baris baru)</li>
+            </ul>
+            <div class="module-actions">
+              <a href="#email" class="btn btn-primary" data-nav="email">Buka Validator Email</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- VIEW 2: TUGAS 1 — REGISTRASI MAHASISWA -->
+      <section class="view" id="view-registrasi" data-view="registrasi" aria-labelledby="registrasiHeading">
+        <header class="view-header">
+          <span class="eyebrow mono">TUGAS 01 &middot; VALIDASI FORMULIR</span>
+          <h1 id="registrasiHeading">Form Registrasi Mahasiswa</h1>
+          <p class="lead">
+            Isi seluruh data mahasiswa di bawah ini. Ketik minimal satu huruf pada Nama Lengkap untuk melihat saran data mahasiswa (gunakan tombol panah &amp; Enter untuk memilih).
+          </p>
+        </header>
+
+        <div class="split-layout">
+          <!-- Form Panel -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Data Pendaftaran</h2>
+              <span class="panel-hint">Kolom bertanda <span class="req">*</span> wajib diisi</span>
+            </div>
+
+            <div class="form-banner" id="regBanner" role="status" aria-live="polite" hidden></div>
+
+            <form id="registrationForm" novalidate autocomplete="off">
+              <div class="form-grid">
+                <!-- Nama Lengkap + Autocomplete -->
+                <div class="field field-full">
+                  <label for="fullName">Nama Lengkap <span class="req">*</span></label>
+                  <div class="autocomplete-wrap">
+                    <input
+                      type="text"
+                      id="fullName"
+                      name="fullName"
+                      placeholder="Contoh: Bagas Pratama Wijaya"
+                      aria-autocomplete="list"
+                      aria-controls="nameSuggestions"
+                      aria-expanded="false"
+                      required
+                    />
+                    <ul
+                      id="nameSuggestions"
+                      class="suggestions-list"
+                      role="listbox"
+                      aria-label="Saran nama mahasiswa"
+                      hidden
+                    ></ul>
+                  </div>
+                  <p class="field-help">Minimal 3 karakter, hanya huruf dan spasi. Pilih dari daftar untuk mengisi NRP, Prodi, &amp; Email otomatis.</p>
+                  <p class="field-msg" id="fullNameMsg" role="alert"></p>
+                </div>
+
+                <!-- NRP -->
+                <div class="field">
+                  <label for="nrp">NRP <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="nrp"
+                    name="nrp"
+                    class="mono"
+                    inputmode="numeric"
+                    maxlength="10"
+                    placeholder="5025251084"
+                    required
+                  />
+                  <p class="field-msg" id="nrpMsg" role="alert"></p>
+                </div>
+
+                <!-- Program Studi -->
+                <div class="field">
+                  <label for="prodi">Program Studi <span class="req">*</span></label>
+                  <select id="prodi" name="prodi" required>
+                    <option value="">— Pilih Program Studi —</option>
+                    <option value="Teknik Informatika">Teknik Informatika</option>
+                    <option value="Sistem Informasi">Sistem Informasi</option>
+                    <option value="Rekayasa Perangkat Lunak">Rekayasa Perangkat Lunak</option>
+                    <option value="Sains Data">Sains Data</option>
+                    <option value="Teknik Komputer">Teknik Komputer</option>
+                  </select>
+                  <p class="field-msg" id="prodiMsg" role="alert"></p>
+                </div>
+
+                <!-- Email -->
+                <div class="field">
+                  <label for="regEmail">Alamat Email <span class="req">*</span></label>
+                  <input
+                    type="email"
+                    id="regEmail"
+                    name="regEmail"
+                    class="mono"
+                    placeholder="nama@student.its.ac.id"
+                    required
+                  />
+                  <p class="field-msg" id="regEmailMsg" role="alert"></p>
+                </div>
+
+                <!-- No. HP -->
+                <div class="field">
+                  <label for="phone">No. HP <span class="req">*</span></label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    class="mono"
+                    placeholder="081234567890 atau +6281234567890"
+                    required
+                  />
+                  <p class="field-msg" id="phoneMsg" role="alert"></p>
+                </div>
+
+                <!-- Password -->
+                <div class="field">
+                  <label for="password">Kata Sandi <span class="req">*</span></label>
+                  <div class="input-action-wrap">
+                    <input
+                      type="password"
+                      id="password"
+                      name="password"
+                      placeholder="Min. 8 karakter (A-Z, a-z, 0-9)"
+                      required
+                    />
+                    <button
+                      type="button"
+                      class="icon-btn"
+                      data-toggle-password="password"
+                      aria-label="Tampilkan atau sembunyikan kata sandi"
+                    >
+                      <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                      <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+                        <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+                        <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
+                        <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
+                        <line x1="2" y1="2" x2="22" y2="22"></line>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="strength-box" id="strengthBox" aria-live="polite">
+                    <div class="strength-bars" aria-hidden="true">
+                      <span class="strength-seg"></span>
+                      <span class="strength-seg"></span>
+                      <span class="strength-seg"></span>
+                      <span class="strength-seg"></span>
+                    </div>
+                    <span class="strength-label" id="strengthLabel">Belum diisi</span>
+                  </div>
+                  <p class="field-msg" id="passwordMsg" role="alert"></p>
+                </div>
+
+                <!-- Konfirmasi Password -->
+                <div class="field">
+                  <label for="confirmPassword">Konfirmasi Kata Sandi <span class="req">*</span></label>
+                  <div class="input-action-wrap">
+                    <input
+                      type="password"
+                      id="confirmPassword"
+                      name="confirmPassword"
+                      placeholder="Ulangi kata sandi"
+                      required
+                    />
+                    <button
+                      type="button"
+                      class="icon-btn"
+                      data-toggle-password="confirmPassword"
+                      aria-label="Tampilkan atau sembunyikan konfirmasi kata sandi"
+                    >
+                      <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                      <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+                        <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+                        <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
+                        <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
+                        <line x1="2" y1="2" x2="22" y2="22"></line>
+                      </svg>
+                    </button>
+                  </div>
+                  <p class="field-msg" id="confirmPasswordMsg" role="alert"></p>
+                </div>
+
+                <!-- Jenis Kelamin -->
+                <fieldset class="field field-full fieldset-reset">
+                  <legend>Jenis Kelamin <span class="req">*</span></legend>
+                  <div class="radio-row">
+                    <label class="radio-pill">
+                      <input type="radio" name="gender" value="Laki-laki" />
+                      <span>Laki-laki</span>
+                    </label>
+                    <label class="radio-pill">
+                      <input type="radio" name="gender" value="Perempuan" />
+                      <span>Perempuan</span>
+                    </label>
+                  </div>
+                  <p class="field-msg" id="genderMsg" role="alert"></p>
+                </fieldset>
+
+                <!-- Syarat & Ketentuan -->
+                <div class="field field-full">
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="terms" name="terms" />
+                    <span>Saya menyatakan data yang diisi benar dan menyetujui ketentuan administrasi akademik.</span>
+                  </label>
+                  <p class="field-msg" id="termsMsg" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Daftarkan Mahasiswa</button>
+                <button type="button" class="btn btn-secondary" id="resetRegBtn">Atur Ulang</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Registered Students Summary Panel -->
+          <aside class="panel summary-panel" aria-labelledby="registeredListHeading">
+            <div class="panel-header">
+              <div>
+                <h2 id="registeredListHeading">Mahasiswa Terdaftar</h2>
+                <span class="panel-hint" id="regCountCaption">0 data tersimpan</span>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="clearStudentsBtn" hidden>Hapus Semua</button>
+            </div>
+
+            <div id="studentList" class="record-list" aria-live="polite"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 3: TUGAS 2 — VALIDATOR EMAIL -->
+      <section class="view" id="view-email" data-view="email" aria-labelledby="emailHeading">
+        <header class="view-header">
+          <span class="eyebrow mono">TUGAS 02 &middot; PEMERIKSAAN REGEX</span>
+          <h1 id="emailHeading">Validator Format Email</h1>
+          <p class="lead">
+            Periksa keabsahan alamat email secara langsung dengan daftar aturan interaktif, deteksi salah ketik domain populer, pencatatan riwayat, serta validasi massal.
+          </p>
+        </header>
+
+        <div class="split-layout">
+          <!-- Single Email Validator + Rule Checklist -->
+          <div class="stack">
+            <div class="panel">
+              <div class="panel-header">
+                <h2>Pemeriksaan Satuan</h2>
+                <span class="status-pill mono" id="emailLiveBadge">Menunggu input</span>
+              </div>
+
+              <form id="emailValidatorForm" novalidate autocomplete="off">
+                <div class="field">
+                  <label for="emailInput">Masukkan Alamat Email</label>
+                  <div class="inline-submit">
+                    <input
+                      type="text"
+                      id="emailInput"
+                      name="emailInput"
+                      class="mono"
+                      placeholder="contoh.nama@student.its.ac.id"
+                      spellcheck="false"
+                    />
+                    <button type="submit" class="btn btn-primary">Catat Uji</button>
+                  </div>
+                  <p class="field-msg" id="emailInputMsg" role="status"></p>
+                </div>
+
+                <!-- Domain Typo Suggestion Banner -->
+                <div class="typo-banner" id="typoBanner" hidden>
+                  <div class="typo-copy">
+                    <strong class="typo-title">Typo domain terdeteksi</strong>
+                    <span id="typoText">Maksud Anda <code class="mono" id="typoSuggestion"></code>?</span>
+                  </div>
+                  <button type="button" class="btn btn-warning btn-sm" id="applyTypoFixBtn">Perbaiki Sekarang</button>
+                </div>
+
+                <!-- Quick Samples -->
+                <div class="sample-row">
+                  <span class="sample-label">Uji cepat:</span>
+                  <button type="button" class="chip mono" data-sample-email="radhit.akriandra@its.ac.id">radhit.akriandra@its.ac.id</button>
+                  <button type="button" class="chip mono" data-sample-email="mahasiswa@gmial.com">mahasiswa@gmial.com</button>
+                  <button type="button" class="chip mono" data-sample-email="nama..salah@domain">nama..salah@domain</button>
+                </div>
+              </form>
+
+              <div class="divider"></div>
+
+              <div class="checklist-section">
+                <div class="checklist-header">
+                  <h3>Checklist Aturan Regex</h3>
+                  <code class="regex-pill mono">^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}$</code>
+                </div>
+                <ul class="rule-list" id="emailRuleList">
+                  <li class="rule-item" data-rule="noSpace">
+                    <span class="rule-dot" aria-hidden="true"></span>
+                    <span class="rule-text">Tanpa spasi di seluruh alamat</span>
+                  </li>
+                  <li class="rule-item" data-rule="singleAt">
+                    <span class="rule-dot" aria-hidden="true"></span>
+                    <span class="rule-text">Memiliki tepat satu simbol <code class="mono">@</code></span>
+                  </li>
+                  <li class="rule-item" data-rule="validLocal">
+                    <span class="rule-dot" aria-hidden="true"></span>
+                    <span class="rule-text">Local-part valid (sebelum <code class="mono">@</code>, karakter <code class="mono">A-Z a-z 0-9 . _ % + -</code>)</span>
+                  </li>
+                  <li class="rule-item" data-rule="noDoubleDot">
+                    <span class="rule-dot" aria-hidden="true"></span>
+                    <span class="rule-text">Tidak mengandung titik ganda (<code class="mono">..</code>)</span>
+                  </li>
+                  <li class="rule-item" data-rule="validDomain">
+                    <span class="rule-dot" aria-hidden="true"></span>
+                    <span class="rule-text">Nama domain setelah <code class="mono">@</code> valid</span>
+                  </li>
+                  <li class="rule-item" data-rule="validTld">
+                    <span class="rule-dot" aria-hidden="true"></span>
+                    <span class="rule-text">Ekstensi TLD minimal 2 huruf (mis. <code class="mono">.id</code>, <code class="mono">.com</code>)</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Batch Email Validator -->
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Validator Email Massal</h2>
+                  <span class="panel-hint">Pisahkan alamat email dengan koma (,) atau baris baru</span>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="loadBatchSampleBtn">Muat Contoh</button>
+              </div>
+
+              <div class="field">
+                <label for="batchInput" class="sr-only">Daftar email massal</label>
+                <textarea
+                  id="batchInput"
+                  class="mono"
+                  rows="4"
+                  placeholder="nadia@its.ac.id, arya@gmial.com&#10;salah@@format.com&#10;bima.kusuma@outlook.com"
+                ></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-primary" id="runBatchBtn">Validasi Massal</button>
+                <button type="button" class="btn btn-secondary" id="clearBatchBtn">Bersihkan</button>
+                <button type="button" class="btn btn-ghost" id="copyValidBatchBtn" hidden>Salin Email Valid</button>
+              </div>
+
+              <div id="batchSummary" class="batch-summary" hidden></div>
+              <div id="batchResults" class="batch-results" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- History Sidebar Panel -->
+          <aside class="panel summary-panel" aria-labelledby="emailHistoryHeading">
+            <div class="panel-header">
+              <div>
+                <h2 id="emailHistoryHeading">Riwayat Validasi</h2>
+                <span class="panel-hint">Tersimpan otomatis di browser</span>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="clearHistoryBtn" hidden>Hapus Riwayat</button>
+            </div>
+
+            <div class="counter-strip">
+              <div class="counter-box">
+                <span class="counter-label">Total</span>
+                <strong class="mono" id="histTotalCount">0</strong>
+              </div>
+              <div class="counter-box is-success">
+                <span class="counter-label">Valid</span>
+                <strong class="mono" id="histValidCount">0</strong>
+              </div>
+              <div class="counter-box is-error">
+                <span class="counter-label">Tidak Valid</span>
+                <strong class="mono" id="histInvalidCount">0</strong>
+              </div>
+            </div>
+
+            <div id="emailHistoryList" class="record-list" aria-live="polite"></div>
+          </aside>
+        </div>
+      </section>
+
+      <footer class="workspace-footer">
+        <span>Tugas 5 Pemrograman Web &mdash; Radhit Akriandra (<span class="mono">5025251084</span>)</span>
+        <span class="footer-note">Nordic Slate &amp; Forest Emerald &middot; Vanilla HTML, CSS, JavaScript</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
